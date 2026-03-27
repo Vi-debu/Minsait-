@@ -1,334 +1,96 @@
-# ✅ **Sugestões de Evolução — Regras de Negócio e Melhorias (para os alunos)**
+🚀 Projeto Java - Capacitação 2026
 
-Este projeto foi criado como introdução ao Java e pode ser ampliado com novas regras de negócio, entidades, validações e funcionalidades.
-As sugestões abaixo servem como **exercícios guiados** para aprimorar o domínio de API REST, Java, Spring Boot, autenticação, modelagem de dados e boas práticas.
+##  Sobre o Projeto
 
-As funcionalidades estão organizadas por prioridade e dificuldade.
-
----
-
-## ✅ 1. Categorias e Organização do Catálogo
-
-**Prioridade:** Alta
-**Dificuldade:** Baixa
-
-### Regras:
-
-* Todo produto deve pertencer a uma categoria.
-* Categorias podem ter hierarquia (pai → filho).
-* Nome de categoria deve ser único no mesmo nível.
-
-### Endpoints sugeridos:
-
-```
-GET    /categories
-POST   /categories
-PUT    /categories/{id}
-DELETE /categories/{id}
-```
-
-### Validações:
-
-* Nome obrigatório.
-* Proibir duplicidade.
+Este projeto foi desenvolvido durante a capacitação, com foco em construção de APIs utilizando Java e Spring Boot. O objetivo principal foi praticar conceitos de backend, organização em camadas e boas práticas de desenvolvimento.
 
 ---
 
-## ✅ 2. Controle de Estoque (Inventário)
+##  Agradecimento
 
-**Prioridade:** Alta
-**Dificuldade:** Média
-
-### Regras:
-
-* Cada ajuste de estoque gera um registro de `InventoryTransaction`.
-* A venda/pedido deve diminuir o estoque.
-* Impedir vendas com estoque insuficiente.
-* Notificar quando um produto atingir estoque mínimo (pode ser apenas flag).
-
-### Tipos de transação:
-
-* Entrada (compra/fornecedor)
-* Saída (venda)
-* Ajuste
-* Devolução
-
-### Endpoints sugeridos:
-
-```
-POST /inventory/{productId}/add
-POST /inventory/{productId}/remove
-GET  /inventory/{productId}
-```
+Gostaria de agradecer à **Minsait** pela oportunidade de aprendizado e desenvolvimento durante essa capacitação.
+Foi uma experiência importante para evoluir tanto na parte técnica quanto na forma de pensar como desenvolvedor.
 
 ---
 
-## ✅ 3. Carrinho de Compras
+## 🛠️ O que foi desenvolvido / alterado
 
-**Prioridade:** Alta
-**Dificuldade:** Média
+Durante o projeto, implementei e trabalhei nos seguintes pontos:
 
-### Regras:
+### ✅ CRUD de Produtos
 
-* Usuário autenticado pode ter apenas 1 carrinho ativo.
-* Itens têm `priceSnapshot` (preço do momento).
-* Atualizações recalculam totais.
-
-### Endpoints sugeridos:
-
-```
-GET  /cart
-POST /cart/items
-PUT  /cart/items/{itemId}
-DELETE /cart/items/{itemId}
-```
+* Criação de produtos
+* Listagem de todos os produtos
+* Busca por ID
+* Atualização completa (PUT)
+* Atualização parcial de preço (PATCH)
+* Exclusão de produto
 
 ---
 
-## ✅ 4. Pedidos (Orders)
+### ✅ Estrutura em Camadas
 
-**Prioridade:** Alta
-**Dificuldade:** Média
+* Controller (endpoints)
+* Service (regras de negócio)
+* Repository (acesso ao banco)
 
-### Regras:
+---
 
-* Carrinho → Pedido (checkout).
-* Status do pedido:
+### ✅ Regras de Negócio
 
-    * `CREATED`
-    * `PAID`
-    * `SHIPPED`
-    * `DELIVERED`
-    * `CANCELLED`
-* Cancelamento permitido somente em `CREATED` ou `PAID`.
+* Atualização de preço de forma isolada
+* Organização de endpoints REST
+* Uso de boas práticas com ResponseEntity
 
-### Endpoints sugeridos:
+---
 
-```
-POST /orders
-GET  /orders/{id}
-POST /orders/{id}/cancel
+### ✅ Evoluções no Projeto
+
+* Implementação de categorias (estrutura preparada para hierarquia pai → filho)
+* Organização do código para facilitar manutenção
+* Separação clara de responsabilidades
+
+---
+
+### ✅ Funcionalidades Extras
+
+* Preparação para sistema de avaliações (reviews)
+* Estrutura pensada para crescimento do sistema
+
+---
+
+## 📚 Tecnologias Utilizadas
+
+* Java
+* Spring Boot
+* Maven
+* Lombok
+* Swagger (documentação de API)
+
+---
+
+##  Como rodar o projeto
+
+```bash
+# Clonar o repositório
+git clone https://github.com/Vi-debu/Minsait-.git
+
+# Entrar na pasta
+cd Minsait-
+
+# Rodar o projeto
+./mvnw spring-boot:run
 ```
 
 ---
 
-## ✅ 5. Promoções e Cupons
+## Observações
 
-**Prioridade:** Média
-**Dificuldade:** Média
-
-### Tipos:
-
-* Desconto percentual (%)
-* Desconto fixo (R$)
-* Promoção por categoria ou produto
-* Cupom válido por período
-* Cupom com limite de uso
-
-### Validações:
-
-* Cupom expirado → rejeitar
-* Cupom já utilizado pelo usuário → rejeitar
-* Cupom sem relação com produtos do carrinho → rejeitar
-
-### Endpoints:
-
-```
-POST /promotions
-POST /coupons/apply
-```
+Este projeto faz parte do meu processo de evolução como desenvolvedor, e ainda pode receber melhorias conforme avanço nos estudos.
 
 ---
 
-## ✅ 6. Reviews e Avaliações
+##  Autor
 
-**Prioridade:** Baixa
-**Dificuldade:** Baixa
-
-### Regras:
-
-* Apenas quem comprou pode avaliar.
-* Limite de 1 avaliação por produto por pedido.
-* Recalcular média a cada novo review.
-
-### Endpoints:
-
-```
-POST /reviews
-GET  /reviews/product/{productId}
-```
-
----
-
-## ✅ 7. Auditoria (Audit Log)
-
-**Prioridade:** Média
-**Dificuldade:** Baixa
-
-### Regras:
-
-* Registrar:
-
-    * quem criou/alterou/deletou
-    * data e hora
-    * antes e depois da alteração (JSON)
-* Auditoria deve ser imutável.
-
-### Endpoints:
-
-```
-GET /audit?entity=Product
-```
-
----
-
-## ✅ 8. Relatórios e Métricas
-
-**Prioridade:** Baixa
-**Dificuldade:** Média
-
-### Exemplos:
-
-* Produtos mais vendidos.
-* Faturamento por período.
-* Produtos com estoque baixo.
-* Promoções mais utilizadas.
-
-### Endpoints:
-
-```
-GET /reports/sales
-GET /reports/top-products
-GET /reports/low-stock
-```
-
----
-
-# ✅ 9. Novas Entidades Sugeridas
-
-```text
-Product
-- id
-- name
-- description
-- sku
-- price
-- costPrice
-- categoryId
-- stockQuantity
-- active
-- createdAt
-- updatedAt
-
-Category
-- id
-- name
-- parentId
-- createdAt
-- updatedAt
-
-InventoryTransaction
-- id
-- productId
-- delta
-- reason
-- referenceId
-- createdBy
-- createdAt
-
-Cart
-- id
-- userId
-- status
-
-CartItem
-- id
-- cartId
-- productId
-- quantity
-- priceSnapshot
-
-Order
-- id
-- userId
-- total
-- discount
-- freight
-- status
-- createdAt
-- address
-
-OrderItem
-- id
-- orderId
-- productId
-- quantity
-- priceSnapshot
-
-Promotion
-- id
-- code
-- type
-- value
-- validFrom
-- validTo
-- usageLimit
-- usedCount
-- applicableTo
-
-Review
-- id
-- productId
-- userId
-- rating
-- comment
-- createdAt
-
-AuditLog
-- id
-- entityType
-- entityId
-- action
-- beforeJson
-- afterJson
-- who
-- when
-```
-
----
-
-# ✅ 10. Tarefas / Exercícios Práticos para os Alunos
-
-## 🟦 **Básico (1–2 horas)**
-
-* Criar entidade Categoria.
-* Associar Produto → Categoria.
-* Implementar busca de produtos por nome/categoria.
-* Validar dados básicos (preço > 0, nome obrigatório).
-
-## 🟩 **Intermediário (4–8 horas)**
-
-* Criar carrinho de compras.
-* Controlar estoque com `InventoryTransaction`.
-
-## 🟧 **Avançado (8–20 horas)**
-
-* Finalizar fluxo completo de pedidos.
-* Criar sistema de cupons e promoções.
-* Implementar reviews vinculados ao pedido.
-* Criar testes unitários e de integração.
-
-## 🟥 **Desafios bônus**
-
-* Multi-seller (cada vendedor gerencia seus produtos).
-* Notificações (e-mail ou webhook) ao mudar status do pedido.
-* Agendamento (Scheduler) para alertas de estoque baixo.
-
----
-
-
-# Contatos
-
-* fabreum.dev@gmail.com
-* fabreum@minsait.com
-* linkedin.com/in/fabreum
+Vinicius Da Silva Bitú
+* viniciusbitu52@gmail.com
