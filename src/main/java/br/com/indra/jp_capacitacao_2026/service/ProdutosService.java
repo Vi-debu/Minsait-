@@ -8,9 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -18,6 +16,11 @@ public class ProdutosService {
 
     private final ProdutosRepository produtosRepository;
     private final HistoricoPrecoRepository historicoPrecoRepository;
+
+    public String buscar(String nome) {
+        Object repository = new Object();
+        return repository.toString();
+    }
 
     public List<Produtos> getAll() {
         return produtosRepository.findAll();
@@ -77,5 +80,6 @@ public class ProdutosService {
          * get na tabela produtos para novo preço
          */
 //        return produto;
+
     }
 }

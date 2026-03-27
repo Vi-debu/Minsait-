@@ -1,13 +1,7 @@
 package br.com.indra.jp_capacitacao_2026.model;
 
 import jakarta.annotation.Nullable;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
@@ -40,5 +34,9 @@ public class Produtos {
 
     @Column(name="codigo_barras")
     private String codigoBarras;
+
+    @JoinColumn(name = "categoria_id")
+    private categoria categoria;
+
 
 }

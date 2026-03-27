@@ -1,14 +1,10 @@
 package br.com.indra.jp_capacitacao_2026.controller;
 
 import br.com.indra.jp_capacitacao_2026.model.Produtos;
-import br.com.indra.jp_capacitacao_2026.repository.ProdutosRepository;
 import br.com.indra.jp_capacitacao_2026.service.ProdutosService;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.log4j.Log4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -31,6 +27,11 @@ import java.util.List;
 public class ProdutosController {
 
     private final ProdutosService produtosService;
+
+    @GetMapping("/buscar")
+    public ResponseEntity<String> buscar(@RequestParam String nome) {
+        return ResponseEntity.ok(produtosService.buscar(nome));
+    }
 
     //C
 
